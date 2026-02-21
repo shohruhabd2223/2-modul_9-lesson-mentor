@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Junior - Mentor Guide (9-Dars: OOP)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .glass-header { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(51, 65, 85, 0.5); }
+        .timeline-line { position: absolute; left: 28px; top: 30px; bottom: 30px; width: 2px; background: #334155; z-index: 0; }
+
+        .task-card { transition: all 0.3s ease; border: 1px solid #334155; background-color: #1E293B; cursor: pointer; position: relative; overflow: hidden; }
+        .task-card:hover { transform: translateY(-2px); border-color: #00D1D1; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .task-done { opacity: 0.6; border-color: #00D1D1 !important; background-color: #0F172A !important; }
+        .task-done h4 { color: #00D1D1 !important; text-decoration: line-through; }
+
+        .badge-time { background: rgba(0, 209, 209, 0.1); color: #00D1D1; border: 1px solid rgba(0, 209, 209, 0.2); padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; }
+
+        .method-box { border-left: 4px solid #00D1D1; background: rgba(0, 209, 209, 0.05); padding: 12px; margin-top: 10px; border-radius: 0 8px 8px 0; }
+        .action-box { border-left: 4px solid #fbbf24; background: rgba(251, 191, 36, 0.05); padding: 12px; margin-top: 10px; border-radius: 0 8px 8px 0; }
+
+        /* Cheat Code / Magic Box */
+        .magic-box { background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%); border: 1px solid rgba(236, 72, 153, 0.3); border-left: 4px solid #ec4899; padding: 16px; margin-top: 15px; border-radius: 0 12px 12px 0; }
+        .magic-title { color: #f472b6; font-weight: 800; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;}
+
+        /* Accordion Styles */
+        details > summary { list-style: none; cursor: pointer; outline: none; font-size: 0.8rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; margin-top: 12px; display: flex; align-items: center; gap: 8px; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 6px; border: 1px solid transparent; transition: 0.2s;}
+        details > summary::-webkit-details-marker { display: none; }
+        details > summary:hover { color: #00D1D1; border-color: rgba(0, 209, 209, 0.2); background: rgba(0, 209, 209, 0.05); }
+        details[open] > summary { color: #00D1D1; margin-bottom: 10px; border-color: rgba(0, 209, 209, 0.2); background: rgba(0, 209, 209, 0.05); }
+
+        .mentor-note { background: #0f172a; padding: 15px; border-radius: 8px; border: 1px dashed #334155; margin-top: 5px; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6; }
+        .code-inline { font-family: 'Fira Code', monospace; background: #334155; padding: 2px 6px; border-radius: 4px; color: #60a5fa; font-size: 0.8em; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="glass-header fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#1E293B] border border-[#334155] flex items-center justify-center text-[#00D1D1] shadow-lg">
+                <i class="fas fa-chalkboard-teacher text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg text-white leading-none">Mentor<span class="text-[#00D1D1]">Guide</span></h1>
+                <p class="text-[10px] text-gray-400 mt-1 uppercase tracking-widest font-bold">Dars 9: OOP Asoslari</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="hidden md:flex flex-col leading-none text-right">
+                <span class="text-xl font-extrabold text-white tracking-tight">PDP</span>
+                <span class="text-sm font-bold text-[#00D1D1] tracking-tight">Junior</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-24 pb-12 px-4 md:px-8 max-w-4xl mx-auto w-full">
+
+        <!-- Strategy Box -->
+        <div class="bg-gradient-to-br from-[#1E293B] to-[#0F172A] border border-cyan-500/30 rounded-2xl p-6 mb-10 relative overflow-hidden shadow-2xl">
+            <div class="absolute -right-10 -top-10 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl"></div>
+            <h2 class="text-cyan-400 font-black text-sm uppercase tracking-[0.2em] mb-3"><i class="fas fa-bullseye mr-2"></i> Dars Maqsadi & Strategiya</h2>
+            <p class="text-gray-300 text-xs md:text-sm leading-relaxed mb-4">
+                Ushbu darsda o'quvchilar **chiziqli (lug'atlar bilan) dasturlashdan** kattalar ishlatadigan **Obyektga yo'naltirilgan dasturlashga (OOP)** o'tishadi. Dars abstraktsiyaga boy bo'lgani uchun o'quvchilar tez charchashi mumkin. Tushuntirishda faqat hayotiy misollardan foydalaning!
+            </p>
+            <div class="flex gap-2 text-xs font-bold font-mono">
+                <span class="bg-slate-800 text-slate-300 px-3 py-1 rounded-md border border-slate-700"><i class="far fa-clock text-blue-400 mr-1"></i> Format: 10 + 35 + 5 + 40 (90 daqiqa)</span>
+                <span class="bg-slate-800 text-slate-300 px-3 py-1 rounded-md border border-slate-700"><i class="fas fa-laptop-code text-green-400 mr-1"></i> Nazariya ⇆ PyCharm</span>
+            </div>
+        </div>
+
+        <div class="relative space-y-8">
+            <div class="timeline-line"></div>
+
+            <!-- 1. Homework -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-0 top-1 w-14 h-14 bg-[#1E293B] border-2 border-yellow-500 rounded-full flex items-center justify-center z-10 font-black text-yellow-500 text-lg shadow-[0_0_10px_rgba(234,179,8,0.3)]">1</div>
+                <div class="task-card rounded-2xl p-5 border-yellow-500/20" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-bold text-white text-md">Uy vazifasini tekshirish</h4>
+                        <span class="badge-time border-yellow-500/30 text-yellow-400 bg-yellow-500/10">10 daqiqa</span>
+                    </div>
+                    <div class="text-sm text-gray-400 space-y-2 mt-3">
+                        <p><i class="fas fa-tasks text-yellow-500 mr-2"></i> O'quvchilarning o'tgan darsdagi uy vazifalarini tekshiring. Xatolarini ko'rsating va savollariga javob bering.</p>
+                        <div class="action-box border-yellow-500">
+                            <span class="text-yellow-400 font-bold text-xs uppercase"><i class="fas fa-comment-dots mr-1"></i> Mentor nutqi:</span><br>
+                            <span class="italic text-xs">"Bolalar, sizlar shu paytgacha oddiy kodlar yozdinglar. Bugundan boshlab sizlar haqiqiy Senior dasturchilar ishlatadigan texnologiya — OOP ni o'rganishni boshlaysizlar!"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Topic Part 1 -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-0 top-1 w-14 h-14 bg-[#1E293B] border-2 border-blue-500 rounded-full flex items-center justify-center z-10 font-black text-blue-500 text-lg shadow-[0_0_10px_rgba(59,130,246,0.3)]">2</div>
+                <div class="task-card rounded-2xl p-5 border-blue-500/30" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white text-md">Mavzu 1-qism: Class, Obyekt va __init__</h4>
+                        <span class="badge-time border-blue-500/30 text-blue-400 bg-blue-500/10">35 daqiqa</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-xs text-gray-400">
+                            Bolalar bu qismda <b>Class</b> o'zi nima ekanligi va ayniqsa <b>self</b> so'zi nega hamma joyda yozilishini tushunmay qiynalishadi. Pastdagi visual misollardan foydalaning.
+                        </p>
+
+                        <!-- LIFEHACK 1: Class vs Object -->
+                        <div class="magic-box">
+                            <h5 class="magic-title"><i class="fas fa-magic"></i> 1-SIR: Class vs Obyektni tushuntirish</h5>
+                            <p class="text-sm text-pink-100 mb-2"><b>"Pechenye (Cookie) qolipi" analogiyasi:</b></p>
+                            <ul class="text-xs text-pink-200/80 space-y-2 list-disc list-inside">
+                                <li>Bolalarga ayting: <i>"Temir yoki plastmassa pechenye qolipini ko'rganmisizlar (masalan, yulduzcha shaklidagi)? O'sha qolipni yeb bo'lmaydi, u qorin to'yg'azmaydi, u faqat <b>SHABLON (Class)</b>!"</i></li>
+                                <li><i>"Lekin shu qolip orqali xamir ustiga bossak, yuzlab haqiqiy, yeyish mumkin bo'lgan yulduzcha pechenyelar paydo bo'ladi. Bu pechenyelarning har biri <b>OBYEKT</b> deyiladi."</i></li>
+                                <li><i>"OOP da ham shunday: Bitta maket (<span class="code-inline">class Car</span>) yasab olamiz va undan yuzlab haqiqiy mashinalar (<span class="code-inline">bmw</span>, <span class="code-inline">audi</span>) ishlab chiqaramiz."</i></li>
+                            </ul>
+                        </div>
+
+                        <!-- LIFEHACK 2: __init__ and self -->
+                        <div class="magic-box !border-purple-500 !bg-purple-500/10">
+                            <h5 class="magic-title !text-purple-400"><i class="fas fa-robot"></i> 2-SIR: __init__ va self nima?</h5>
+                            <p class="text-sm text-purple-100 mb-2"><b>"Yangi tug'ilgan Robot" analogiyasi (Aksariyat o'quvchilar shunda qotadi):</b></p>
+                            <ul class="text-xs text-purple-200/80 space-y-2 list-disc list-inside">
+                                <li><b>__init__ :</b> <i>"Robot yasaganimizda uni yoqish uchun birinchi marta 'ON' tugmasini bosamiz. Kodimizdagi <span class="code-inline">__init__</span> aynan shu 'ON' tugmasi. Obyekt yasalishi bilan u avtomatik birinchi bo'lib ishga tushadi!"</i></li>
+                                <li><b>self :</b> O'zingizni ko'kragingizga ko'rsatib ko'rsating! <i>"Men o'zimga kiyim kiydirsam, bu birovning emas 'MENING' kiyimim bo'ladi. Dasturlashda <b>self</b> so'zi obyektning o'ziga tegishli degani."</i></li>
+                                <li><span class="code-inline">self.name = name</span> ma'nosi: <i>"Robot o'zining ko'kragiga (self.name) biz bergan ismni (= name) yozib qo'yyapti."</i> deb tushuntiring.</li>
+                            </ul>
+                        </div>
+
+                        <!-- PyCharm Action 1 -->
+                        <details>
+                            <summary><i class="fas fa-laptop-code"></i> PyCharm'da qanday ko'rsatamiz?</summary>
+                            <div class="mentor-note border-l-4 border-l-blue-500">
+                                <span class="text-blue-400 font-bold text-xs uppercase mb-2 block">PyCharmga o'tib kod yozamiz:</span>
+                                "Bolalar, lug'at (dict) bilan 3 ta mashina yasadik. Agar 100 ta shunaqa mashina yaratish kerak bo'lsa nima qilamiz?" <i>(Javob: OOP dan foydalanamiz).</i>
+                                <br><br>
+                                <span class="code-inline">def</span> va <span class="code-inline">class</span> farqini kodda ko'rsating. Dict da xato qilish qanchalik osonligini (masalan <span class="code-inline">cars[1]['rangi']</span> deb yozish o'rniga adashib <span class="code-inline">['rang']</span> yozib qo'yishni) eslating. OOP da bu xatoni <span class="code-inline">bmw.color</span> qilib nuqta orqali yo'q qilamiz.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Break -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-0 top-1 w-14 h-14 bg-[#1E293B] border-2 border-dashed border-green-500 rounded-full flex items-center justify-center z-10 font-black text-green-500 text-lg">3</div>
+                <div class="task-card rounded-2xl p-4 border-dashed border-green-500/30 bg-green-500/5" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-coffee text-green-400 text-xl"></i>
+                            <h4 class="font-bold text-green-400 text-md">Qisqa Tanaffus</h4>
+                        </div>
+                        <span class="badge-time bg-green-500/20 text-green-400 border-green-500/30">5 daqiqa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Topic Part 2 -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-0 top-1 w-14 h-14 bg-[#1E293B] border-2 border-red-500 rounded-full flex items-center justify-center z-10 font-black text-red-500 text-lg shadow-[0_0_10px_rgba(239,68,68,0.3)]">4</div>
+                <div class="task-card rounded-2xl p-5 border-red-500/30" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white text-md">Mavzu 2-qism: Class Metodlari</h4>
+                        <span class="badge-time border-red-500/30 text-red-400 bg-red-500/10">40 daqiqa</span>
+                    </div>
+
+                    <div class="space-y-4">
+                         <!-- LIFEHACK 3: Variable vs Method -->
+                         <div class="magic-box !border-yellow-400 !bg-yellow-400/10">
+                            <h5 class="magic-title !text-yellow-400"><i class="fas fa-theater-masks"></i> 3-SIR: Xususiyat va Metod farqi</h5>
+                            <p class="text-sm text-yellow-100 mb-2"><b>"Ot va Fe'l" o'yini:</b></p>
+                            <ul class="text-xs text-yellow-200/80 space-y-2 list-disc list-inside">
+                                <li><i>"Bolalar, til darsini eslaymiz. Ot - bu narsaning nomi va xususiyati. Fe'l - bu narsaning harakati."</i></li>
+                                <li><i>"Obyektdagi <b>Xususiyat (Variable)</b> — bu OT. Mashinaning rangi, yili, tezligi."</i> (<span class="code-inline">bmw.color</span> - bu yerda qavs yo'q).</li>
+                                <li><i>"Obyektdagi <b>Metod (Function)</b> — bu FE'L. Mashinaning yurishi, to'xtashi, ovoz chiqarishi."</i> (<span class="code-inline">bmw.yurish()</span> - bu yerda fe'l bo'lgani uchun harakatlantiruvchi qavs ( ) bor!).</li>
+                            </ul>
+                        </div>
+
+                        <!-- PyCharm Action 2 -->
+                        <details open>
+                            <summary><i class="fas fa-laptop-code"></i> PyCharm'dagi harakatlar va Xatolar</summary>
+                            <div class="mentor-note border-l-4 border-l-red-500">
+                                <span class="text-red-400 font-bold text-xs uppercase mb-2 block">Ko'p qilinadigan xatoni ko'rsating:</span>
+
+                                <span class="analogy-title">1. Qavsni unutish:</span>
+                                Agar bola <span class="code-inline">print(bmw.get_data)</span> deb yozib qo'ysa, terminalda xunuk xotira manzili chiqadi <span class="text-gray-500 text-xs">(&lt;bound method Student.get_data of &lt;__main__...&gt;)</span>. <br>
+                                Bolalarga eslating: <i>"Metod bu harakat! Harakatni uyg'otish uchun uning oxiriga doim qavs <b>()</b> qo'yish kerak!"</i>
+
+                                <br><br>
+                                <span class="analogy-title">2. Parametr oluvchi Metod:</span>
+                                <span class="code-inline">get_age(self, current_year)</span> ni yozing.
+                                <br>
+                                <i>Oson tushuntirish:</i> "Qavs ichidagi <span class="code-inline">self</span> so'zini biz kompyuterga yubormaymiz, u o'z-o'zidan ishlaydi. Biz faqat <b>ikkinchi</b> so'z <span class="code-inline">current_year</span> uchun ma'lumot (masalan 2024) ni yuboramiz xolos."
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Homework & Final -->
+            <div class="relative pl-16 group">
+                <div class="absolute left-0 top-1 w-14 h-14 bg-[#1E293B] border-2 border-purple-500 rounded-full flex items-center justify-center z-10 font-black text-purple-500 text-lg shadow-[0_0_10px_rgba(168,85,247,0.3)]">5</div>
+                <div class="task-card rounded-2xl p-5 border-purple-500/30" onclick="toggleTask(this)">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-white text-md">Uyga Vazifa va Yakun</h4>
+                        <span class="badge-time border-purple-500/30 text-purple-400 bg-purple-500/10">Final</span>
+                    </div>
+
+                    <div class="bg-purple-500/5 p-4 rounded-xl border border-purple-500/10">
+                         <h6 class="text-[11px] text-purple-400 font-bold mb-3 uppercase tracking-wider">Tushuntirib beriladigan vazifalar:</h6>
+                        <ul class="text-sm text-gray-300 space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-user-circle text-purple-500 mt-1 mr-3"></i>
+                                <div><b>Asosiy vazifa:</b> <span class="code-inline">User</span> classini tuzish. <br><span class="text-xs text-gray-500">Ism, familiya, yosh xususiyatlari va ularni birlashtirib chiroyli matn qaytaruvchi metod yozish. (5 ta obyekt yaratiladi).</span></div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-yellow-500 mt-1 mr-3"></i>
+                                <div><b>Qo'shimcha vazifa (Extra):</b> <span class="code-inline">Book</span> (Kutubxona) va <span class="code-inline">Animal</span> (Hayvonlar) classlarini yaratish. <br><span class="text-xs text-gray-500">Animal classida hayvon turiga qarab if/elif orqali har xil ovoz qaytaradigan metod (make_sound) talab qilinadi.</span></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        // Oddiy va samarali JS
+        function toggleTask(element) {
+            element.classList.toggle('task-done');
+        }
+    </script>
+</body>
+</html>
